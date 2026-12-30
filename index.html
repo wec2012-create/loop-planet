@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loop Planet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plant volcanoes, whales and mushrooms on a tiny paper world. Each one plays a sound when sunrise reaches it. Make a beat, share it with a link, or save it as a WAV.">
+<meta name="theme-color" content="#0c2a31">
+<meta property="og:title" content="Loop Planet">
+<meta property="og:description" content="A tiny paper world that plays music. Plant things, and sunrise plays them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wec2012-create.github.io/loop-planet/">
+<meta property="og:image" content="https://wec2012-create.github.io/loop-planet/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Loop Planet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="js/scene.js"><link rel="modulepreload" href="js/audio.js"><link rel="modulepreload" href="js/songs.js"><link rel="modulepreload" href="js/things.js">
+</head>
+<body class="intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.6v14.8c0 1 1.1 1.6 2 1.1l11.6-7.4a1.3 1.3 0 0 0 0-2.2L9 3.5c-.9-.5-2 .1-2 1.100z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.8" height="16" rx="1.6" fill="currentColor"/><rect x="13.7" y="4" width="4.8" height="16" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5 4 9.5 8.5 14M4.5 9.500H14a5.5 5.5 0 0 1 0 11h-3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6.5 6-2.5 6 2.5 6-2.500v13.500l-6 2.5-6-2.5-6 2.500zM9 4v13.500M15 6.500V20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.600M12 3.200c5 5.3 5 12.3 0 17.6-5-5.3-5-12.3 0-17.600z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M2.5 18.500h19M6.5 18.500a5.5 5.5 0 0 1 11 0M12 4v4M4.2 8.800l2.5 2.300M19.8 8.800l-2.5 2.3"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="8.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></g></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.5 7.5 12 3l4.5 4.500M5 12v6.500a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M3 12h1.500M7.5 7.500v9M11.5 4v16M15.5 8.500v7M19.5 10.500v3"/></symbol>
+    <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7.500h9M18 7.500h2M4 16.500h2M11 16.500h9"/><circle cx="15.5" cy="7.5" r="2.5"/><circle cx="8.5" cy="16.5" r="2.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="view" tabindex="0" aria-label="The planet. Arrow keys move the cursor, Enter plants or removes, Space plays or pauses."></canvas>
+
+<section id="hello">
+  <div class="words">
+    <h1>Loop Planet</h1>
+    <p id="pitch">Plant things on a tiny paper world. Each one plays when sunrise reaches it.</p>
+  </div>
+  <div class="go">
+    <button id="start" class="big" disabled><svg><use href="#i-play"/></svg><span>Play</span></button>
+    <p class="note">Sound on</p>
+  </div>
+</section>
+
+<header id="top">
+  <label class="name"><span class="sr">Planet name</span><input id="name" maxlength="24" autocomplete="off" spellcheck="false" enterkeyhint="done"></label>
+  <div class="acts">
+    <button id="share" class="pill"><svg><use href="#i-share"/></svg><span>Share</span></button>
+    <button id="wav" class="pill"><svg><use href="#i-save"/></svg><span>Save WAV</span></button>
+    <button id="settings" class="pill" aria-expanded="false" aria-controls="panel"><svg><use href="#i-set"/></svg><span>Settings</span></button>
+  </div>
+</header>
+
+<footer id="dock">
+  <p id="hint"></p>
+  <div class="bar">
+    <button id="undo" class="tool"><svg><use href="#i-undo"/></svg><span>Undo</span></button>
+    <button id="dice" class="tool"><svg><use href="#i-dice"/></svg><span>Surprise</span></button>
+    <button id="play" aria-label="Pause"><svg><use href="#i-pause"/></svg></button>
+    <button id="flat" class="tool" aria-pressed="false"><svg><use href="#i-map"/></svg><span>Map</span></button>
+    <button id="follow" class="tool" aria-pressed="false"><svg><use href="#i-sun"/></svg><span>Follow</span></button>
+  </div>
+  <div id="tray" role="radiogroup" aria-label="Things to plant"></div>
+</footer>
+
+<aside id="panel" aria-label="Planet settings" inert>
+  <div class="phead"><h2>Settings</h2><button id="close" class="round" aria-label="Close settings"><svg><use href="#i-close"/></svg></button></div>
+  <div class="pbody">
+    <h3 id="lw">World and scale</h3>
+    <div id="worlds" role="radiogroup" aria-labelledby="lw"></div>
+    <div class="row"><label for="bpm">Speed</label><output id="bpmv" for="bpm"></output><input id="bpm" type="range" min="50" max="180"></div>
+    <div class="row"><label for="swing">Swing</label><output id="swingv" for="swing"></output><input id="swing" type="range" min="0" max="40"></div>
+    <div class="row key"><label for="key">Key</label><select id="key"></select></div>
+    <div class="btns"><button id="land">New land</button><button id="fresh">New planet</button><button id="clear">Remove everything</button></div>
+    <h3>Starter planets</h3>
+    <div id="starters" class="list"></div>
+    <div id="mineBox" hidden><h3>Your planets</h3><div id="mine" class="list"></div></div>
+    <div class="keys"><h3>Shortcuts</h3>
+      <dl><dt>Space</dt><dd>Play or pause</dd><dt>1 to 0</dt><dd>Choose a thing</dd><dt>Arrows, Enter</dt><dd>Move and plant</dd><dt>M, F, R</dt><dd>Map, follow, surprise</dd><dt>Ctrl Z, Ctrl Y</dt><dd>Undo, redo</dd></dl></div>
+  </div>
+</aside>
+
+<div id="toast" role="status"><span></span><button hidden></button></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<noscript><p class="fail">Loop Planet needs JavaScript to run.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
